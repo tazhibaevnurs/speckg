@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 import requests
 from django.conf import settings
@@ -26,22 +27,72 @@ def format_lead_message(lead: Lead) -> str:
     )
 
 
-def notify_telegram(lead: Lead) -> None:
-    """Send lead to Telegram. If token is missing, log and keep the UI working."""
-    text = format_lead_message(lead)
-    token = settings.TELEGRAM_BOT_TOKEN
-    chat_id = settings.TELEGRAM_CHAT_ID
-    if not token or not chat_id:
-        logger.info("Telegram is not configured. Lead #%s saved:\n%s", lead.pk, text)
-        return
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
+def _chat_file() -> Path:
+    path = Path(settings.MEDIA_ROOT) / ".telegram_chat_id"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _api(token: str, method: str, **payload) -> requests.Response:
+    return requests.post(
+        f"https://api.telegram.org/bot{token}/{method}",
+        json=payload,
+        timeout=8,
+    )
+
+
+def resolve_chat_id(token: str) -> str:
+    """Env chat id, else the private chat that already pressed Start in the bot."""
+    configured = (settings.TELEGRAM_CHAT_ID or "").strip()
+    if configured:
+        return configured
+    path = _chat_file()
+    if path.is_file():
+        saved = path.read_text(encoding="utf-8").strip()
+        if saved:
+            return saved
     try:
-        response = requests.post(
-            url,
-            json={"chat_id": chat_id, "text": text},
-            timeout=8,
-        )
-        if not response.ok:
-            logger.warning("Telegram API %s: %s", response.status_code, response.text[:300])
+        response = _api(token, "getUpdates", timeout=0, allowed_updates=["message"])
     except requests.RequestException:
-        logger.exception("Telegram notify failed for lead #%s", lead.pk)
+        logger.warning("Telegram getUpdates failed while looking for a chat")
+        return ""
+    if not response.ok:
+        logger.warning("Telegram getUpdates HTTP %s", response.status_code)
+        return ""
+    chat_id = ""
+    last_update = 0
+    for item in response.json().get("result") or []:
+        last_update = max(last_update, int(item.get("update_id") or 0))
+        message = item.get("message") or item.get("edited_message") or {}
+        chat = message.get("chat") or {}
+        if chat.get("type") == "private" and chat.get("id") is not None:
+            chat_id = str(chat["id"])
+    if last_update:
+        try:
+            _api(token, "getUpdates", offset=last_update + 1, timeout=0)
+        except requests.RequestException:
+            logger.warning("Telegram getUpdates offset failed")
+    if chat_id:
+        path.write_text(chat_id + "\n", encoding="utf-8")
+        logger.info("Telegram notifications bound to chat %s", chat_id)
+    return chat_id
+
+
+def notify_telegram(lead: Lead) -> None:
+    """Send a saved lead to Telegram. A missing bot setup must not fail the form."""
+    text = format_lead_message(lead)[:4000]
+    token = (settings.TELEGRAM_BOT_TOKEN or "").strip()
+    if not token:
+        logger.info("Telegram bot token is empty. Lead #%s saved.", lead.pk)
+        return
+    chat_id = resolve_chat_id(token)
+    if not chat_id:
+        logger.info("Telegram chat is not bound yet. Lead #%s saved.", lead.pk)
+        return
+    try:
+        response = _api(token, "sendMessage", chat_id=chat_id, text=text)
+    except requests.RequestException:
+        logger.warning("Telegram send failed for lead #%s", lead.pk)
+        return
+    if not response.ok:
+        logger.warning("Telegram API %s for lead #%s", response.status_code, lead.pk)

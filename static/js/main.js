@@ -200,6 +200,24 @@
     if (e.key === "Escape") closeLead();
   });
 
+  function showNotice(text, isError) {
+    let el = document.querySelector("[data-notice]");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "notice";
+      el.setAttribute("data-notice", "");
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.classList.toggle("is-error", Boolean(isError));
+    el.textContent = text;
+    el.hidden = false;
+    window.clearTimeout(showNotice.timer);
+    showNotice.timer = window.setTimeout(() => {
+      el.hidden = true;
+    }, 7000);
+  }
+
   // AJAX forms
   $$("[data-lead-form]").forEach((form) => {
     form.addEventListener("submit", async (e) => {
@@ -219,13 +237,13 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           form.reset();
-          alert(data.message || "Заявка принята.");
+          showNotice(data.message || "Заявка принята. Напишем в Telegram или WhatsApp.");
           closeLead();
         } else {
-          alert("Проверьте имя и телефон.");
+          showNotice("Проверьте имя и телефон.", true);
         }
       } catch (err) {
-        alert("Сеть недоступна. Напишите в Telegram.");
+        showNotice("Сеть недоступна. Напишите в Telegram.", true);
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -285,6 +303,117 @@
         rate,
       };
     });
+  });
+
+  const closeMenus = (except) => {
+    $$("[data-select].is-open").forEach((wrap) => {
+      if (wrap === except) return;
+      wrap.classList.remove("is-open");
+      const btn = wrap.querySelector(".select-btn");
+      const menu = wrap.querySelector(".select-menu");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    });
+  };
+
+  $$("select.field-input").forEach((select) => {
+    const wrap = document.createElement("div");
+    wrap.className = "select";
+    wrap.dataset.select = "";
+    select.classList.add("select-native");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "select-btn";
+    button.setAttribute("aria-haspopup", "listbox");
+    button.setAttribute("aria-expanded", "false");
+    const value = document.createElement("span");
+    value.className = "select-value";
+    const chevron = document.createElement("span");
+    chevron.className = "select-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    button.append(value, chevron);
+
+    const menu = document.createElement("ul");
+    menu.className = "select-menu";
+    menu.setAttribute("role", "listbox");
+    menu.hidden = true;
+    const listId = `select-${Math.random().toString(36).slice(2, 8)}`;
+    menu.id = listId;
+    button.setAttribute("aria-controls", listId);
+
+    const sync = () => {
+      const current = select.selectedOptions[0];
+      value.textContent = current ? current.textContent.trim() : "";
+      menu.querySelectorAll("[role=option]").forEach((item) => {
+        item.setAttribute("aria-selected", item.dataset.value === select.value ? "true" : "false");
+      });
+    };
+
+    [...select.options].forEach((opt) => {
+      const item = document.createElement("li");
+      item.className = "select-option";
+      item.setAttribute("role", "option");
+      item.dataset.value = opt.value;
+      item.textContent = opt.textContent.trim();
+      item.addEventListener("click", () => {
+        select.value = opt.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        sync();
+        closeMenus();
+        button.focus();
+      });
+      menu.appendChild(item);
+    });
+
+    const open = () => {
+      closeMenus(wrap);
+      wrap.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      menu.hidden = false;
+    };
+    const close = () => {
+      wrap.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+    };
+
+    button.addEventListener("click", () => {
+      if (wrap.classList.contains("is-open")) close();
+      else open();
+    });
+    button.addEventListener("keydown", (event) => {
+      const items = [...menu.querySelectorAll("[role=option]")];
+      const index = items.findIndex((item) => item.dataset.value === select.value);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!wrap.classList.contains("is-open")) open();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        const next = items[Math.min(items.length - 1, Math.max(0, (index < 0 ? 0 : index) + step))];
+        if (!next) return;
+        select.value = next.dataset.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        sync();
+      } else if (event.key === "Escape") {
+        close();
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (wrap.classList.contains("is-open")) close();
+        else open();
+      }
+    });
+    select.addEventListener("focus", () => button.focus());
+
+    wrap.append(button, menu);
+    sync();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-select]")) closeMenus();
   });
 
   // Gallery

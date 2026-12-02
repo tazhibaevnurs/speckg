@@ -19,16 +19,14 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: CONTACT_PHONE
-        value: "+996 506 055 056"
+        value: "+7 937 324 95 59"
       - key: CONTACT_PHONE_TEL
-        value: "+996506055056"
+        value: "+79373249559"
       - key: CONTACT_WHATSAPP
-        value: "+996506055056"
+        value: "+79373249559"
       - key: CONTACT_TELEGRAM
-        value: "@tazhibaevn"
+        value: "@Fatumauto"
       - key: CONTACT_TELEGRAM_URL
-        value: "https://t.me/tazhibaevn"
-      - key: CONTACT_EMAIL
-        value: "info@spec-kg.com"
+        value: "https://t.me/Fatumauto"
       - key: CONTACT_CITY
         value: "Бишкек, Кыргызстан"

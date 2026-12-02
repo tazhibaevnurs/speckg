@@ -32,7 +32,8 @@
       <p class="eyebrow">{{ vehicle.brand.name }} · {{ vehicle.category.name }}</p>
       <h1>{{ vehicle.name }}</h1>
       <p class="specs-line">{{ vehicle.short_specs }}</p>
-      <p class="price-lg">{{ vehicle.price_usd|usd }}</p>
+      <p class="price-lg"><span class="price-approx">примерно</span> {{ vehicle.price_usd|usd }}</p>
+      <button class="price-note" type="button" data-open-lead data-form-type="vehicle" data-source="{{ vehicle.name }} — точная цена">Напишите, чтобы получить точную цену</button>
       <button class="link-gold" type="button" data-open-lead data-form-type="vehicle" data-source="{{ vehicle.name }} — расчёт в ₽">Получить расчёт в ₽</button>
       <p class="avail">{{ vehicle.condition_label }} · {{ vehicle.availability_label }}{% if vehicle.year %} · {{ vehicle.year }}{% endif %}</p>
       <div class="cta-row">

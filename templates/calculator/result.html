@@ -5,11 +5,12 @@
     <p class="eyebrow">Калькулятор</p>
     <h1>Ориентировочная разница</h1>
     {% if result.delta_rub != None %}
-      <p class="price-lg">{{ result.delta_rub }} ₽</p>
+      <p class="price-lg"><span class="price-approx">примерно</span> {{ result.delta_rub }} ₽</p>
     {% endif %}
-    <p>Наша цена ≈ {{ result.our_price_rub }} ₽ ({{ result.our_price_usd }} $ × {{ result.rate }})</p>
-    <p>Утильсбор РФ, справочно: {{ result.util_fee_rub }} ₽ — уточняется менеджером.</p>
-    <p class="form-note">Это оценка, не коммерческое предложение и не расчёт налогов.</p>
+    <p>Наша цена: примерно {{ result.our_price_rub }} ₽ (примерно {{ result.our_price_usd }} $ × {{ result.rate }})</p>
+    {% if result.rf_price_rub != None %}<p>Цена у дилера РФ: примерно {{ result.rf_price_rub }} ₽</p>{% endif %}
+    <p>Утильсбор РФ: примерно {{ result.util_fee_rub }} ₽</p>
+    <p class="form-note">Это ориентир. Напишите, чтобы получить точную цену.</p>
     <a class="btn btn-gold" href="{% url 'pages:home' %}#calculator">Вернуться к калькулятору</a>
   </div>
 </section>

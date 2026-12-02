@@ -15,6 +15,7 @@ env/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+/media/.telegram_chat_id
 /media/vehicles/*
 /media/documents/*
 !/media/vehicles/.gitkeep

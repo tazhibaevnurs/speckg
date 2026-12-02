@@ -16,13 +16,13 @@
         </select>
       </label>
       <label class="field">
-        <span>Цена у дилера РФ, ₽</span>
+        <span>Цена у дилера РФ, примерно, ₽</span>
         <input class="field-input" name="rf_price" inputmode="numeric" placeholder="например 12 500 000" value="12500000">
       </label>
       <label class="field">
-        <span>Цена у нас, $</span>
+        <span>Цена у нас, примерно, $</span>
         <input class="field-input" name="our_price_usd" inputmode="numeric" placeholder="например 68 500" value="68500">
-        <small class="hint">Курс-заглушка: 1 $ ≈ {{ exchange_usd_rub|floatformat:0 }} ₽. Меняется в настройках сайта.</small>
+        <small class="hint">Курс-заглушка: 1 $ ≈ {{ exchange_usd_rub|floatformat:0 }} ₽. Напишите, чтобы получить точную цену.</small>
       </label>
       <button class="btn btn-gold" type="submit">Посчитать ориентир</button>
     </form>
@@ -30,11 +30,11 @@
       <p class="eyebrow">Ориентировочная разница</p>
       <p class="calc-delta" data-calc-delta></p>
       <ul class="calc-lines">
-        <li>Наша цена ≈ <span data-calc-our-rub></span> <small>(из $ по курсу-заглушке)</small></li>
-        <li>Цена у дилера РФ: <span data-calc-rf></span></li>
-        <li>Утильсбор РФ, справочный порядок: <span data-calc-util></span> <small>уточняется менеджером</small></li>
+        <li>Наша цена: примерно <span data-calc-our-rub></span> <small>(из $ по курсу-заглушке)</small></li>
+        <li>Цена у дилера РФ: примерно <span data-calc-rf></span></li>
+        <li>Утильсбор РФ: примерно <span data-calc-util></span></li>
       </ul>
-      <p class="form-note">Цифры округлены. Не являются расчётом налогов и не гарантируют экономию в вашей ситуации.</p>
+      <p class="form-note">Это ориентир. Напишите, чтобы получить точную цену.</p>
       <button class="btn btn-ghost" type="button" data-open-lead data-form-type="calculator" data-source="Калькулятор выгоды">Запросить точный расчёт</button>
     </div>
   </div>

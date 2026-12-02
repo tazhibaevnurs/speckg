@@ -16,13 +16,16 @@
     <h3><a href="{{ vehicle.get_absolute_url }}">{{ vehicle.name }}</a></h3>
     <p class="specs-line">{{ vehicle.short_specs }}</p>
     <p class="avail">{{ vehicle.availability_label }}{% if vehicle.year %} · {{ vehicle.year }}{% endif %}</p>
-    <div class="vehicle-card-price">
-      <strong>{{ vehicle.price_usd|usd }}</strong>
+    <div class="vehicle-card-foot">
+      <p class="vehicle-card-price">
+        <strong><span class="price-approx">примерно</span> {{ vehicle.price_usd|usd }}</strong>
+      </p>
       <button class="link-gold" type="button" data-open-lead data-form-type="vehicle" data-source="{{ vehicle.name }} — расчёт в ₽">Получить расчёт в ₽</button>
-    </div>
-    <div class="vehicle-card-cta">
-      <a class="btn btn-ghost btn-sm" href="{{ contact_telegram_url }}" target="_blank" rel="noopener">{% include "includes/icon_telegram.html" %}Telegram</a>
-      <a class="btn btn-ghost btn-sm" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{% include "includes/icon_whatsapp.html" %}WhatsApp</a>
+      <button class="price-note" type="button" data-open-lead data-form-type="vehicle" data-source="{{ vehicle.name }} — точная цена">Напишите, чтобы получить точную цену</button>
+      <div class="vehicle-card-cta">
+        <a class="btn btn-ghost btn-sm" href="{{ contact_telegram_url }}" target="_blank" rel="noopener">{% include "includes/icon_telegram.html" %}Telegram</a>
+        <a class="btn btn-ghost btn-sm" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{% include "includes/icon_whatsapp.html" %}WhatsApp</a>
+      </div>
     </div>
   </div>
 </article>

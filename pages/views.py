@@ -1,3 +1,5 @@
+from django.db import connection
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.generic import TemplateView
 
@@ -14,7 +16,7 @@ class HomeView(TemplateView):
         ctx = super().get_context_data(**kwargs)
         vehicles = (
             Vehicle.objects.filter(is_published=True, is_featured=True)
-            .select_related("brand", "category")[:8]
+            .select_related("brand", "category")[:12]
         )
         ctx.update(
             {
@@ -165,6 +167,18 @@ class PrivacyView(TemplateView):
             }
         )
         return ctx
+
+
+def health(request):
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+    except Exception:
+        return JsonResponse(
+            {"status": "degraded", "checks": {"database": "error"}},
+            status=503,
+        )
+    return JsonResponse({"status": "ok", "checks": {"database": "ok"}})
 
 
 def page_not_found(request, exception):

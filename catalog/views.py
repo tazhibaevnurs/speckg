@@ -51,8 +51,8 @@ class CatalogListView(ListView):
         ctx = super().get_context_data(**kwargs)
         ctx.update(
             {
-                "brands": Brand.objects.all(),
-                "categories": Category.objects.all(),
+                "brands": Brand.objects.filter(vehicles__is_published=True).distinct(),
+                "categories": Category.objects.filter(vehicles__is_published=True).distinct(),
                 "filters": self.request.GET,
                 "page_title": "Каталог коммерческой техники",
                 "meta_title": "Каталог грузовиков и спецтехники — SPEC-KG, Бишкек",
@@ -104,7 +104,7 @@ class VehicleDetailView(DetailView):
                 "meta_title": f"{vehicle.name} — купить в Бишкеке | SPEC-KG",
                 "meta_description": (
                     f"{vehicle.name}: {vehicle.short_specs or vehicle.category.name}. "
-                    f"Цена ${vehicle.price_usd:,} USD. Оформление в Кыргызстане, пакет под ключ."
+                    f"Цена примерно ${vehicle.price_usd:,} USD. Напишите, чтобы получить точную цену."
                 ).replace(",", " "),
             }
         )

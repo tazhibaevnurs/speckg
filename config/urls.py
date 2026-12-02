@@ -7,6 +7,7 @@ from django.views.static import serve
 
 from catalog.sitemaps import VehicleSitemap
 from pages.sitemaps import StaticSitemap
+from pages.views import health
 
 sitemaps = {
     "static": StaticSitemap,
@@ -18,6 +19,7 @@ admin.site.site_title = "SPEC-KG"
 admin.site.index_title = "Управление сайтом"
 
 urlpatterns = [
+    path("health/", health, name="health"),
     path("admin/", admin.site.urls),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path(

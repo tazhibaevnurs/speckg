@@ -1,0 +1,33 @@
+# SPEC-KG on Fly.io — machine stays up (no sleep).
+app = "speckg-faw"
+primary_region = "nrt"
+
+[build]
+
+[env]
+  DJANGO_DEBUG = "False"
+  PORT = "8080"
+  PYTHONUNBUFFERED = "1"
+  SQLITE_PATH = "/data/db.sqlite3"
+  MEDIA_ROOT = "/data/media"
+
+[mounts]
+  source = "speckg_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

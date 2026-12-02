@@ -22,13 +22,25 @@ def env_list(name: str, default: str = "") -> list[str]:
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
+
+_INSECURE_SECRET_KEYS = {"", "dev-only-change-me", "change-me-in-production"}
+if (
+    not DEBUG
+    and os.getenv("DJANGO_COLLECTSTATIC") != "1"
+    and (SECRET_KEY in _INSECURE_SECRET_KEYS or len(SECRET_KEY) < 32)
+):
+    from django.core.exceptions import ImproperlyConfigured
+
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY must be a unique value of at least 32 characters when DJANGO_DEBUG is off."
+    )
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list(
     "DJANGO_CSRF_TRUSTED_ORIGINS",
     "http://localhost:8000,http://127.0.0.1:8000",
 )
 
-# Render / Railway / Koyeb inject the public hostname
+# Render / Railway / Fly inject the public hostname
 for _host_key in ("RENDER_EXTERNAL_HOSTNAME", "RAILWAY_PUBLIC_DOMAIN"):
     _host = os.getenv(_host_key, "").strip()
     if not _host:
@@ -43,19 +55,43 @@ if os.getenv("RENDER"):
     if ".onrender.com" not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(".onrender.com")
 
+_fly_app = os.getenv("FLY_APP_NAME", "").strip()
+if _fly_app:
+    _fly_host = f"{_fly_app}.fly.dev"
+    if _fly_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_fly_host)
+    if ".fly.dev" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".fly.dev")
+    _fly_origin = f"https://{_fly_host}"
+    if _fly_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_fly_origin)
+
+_space_host = os.getenv("SPACE_HOST", "").strip()
+if _space_host:
+    if _space_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_space_host)
+    if ".hf.space" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".hf.space")
+    _space_origin = f"https://{_space_host}"
+    if _space_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_space_origin)
+
 SITE_URL = os.getenv("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
 _public_host = os.getenv("RENDER_EXTERNAL_HOSTNAME") or os.getenv("RAILWAY_PUBLIC_DOMAIN")
+if not _public_host and _fly_app:
+    _public_host = f"{_fly_app}.fly.dev"
+if not _public_host and _space_host:
+    _public_host = _space_host
 if _public_host and SITE_URL.startswith("http://127"):
     SITE_URL = f"https://{_public_host}".rstrip("/")
 SITE_NAME = "SPEC-KG"
 
 # Contacts — placeholders, swap via .env without touching templates
-CONTACT_PHONE = os.getenv("CONTACT_PHONE", "+996 506 055 056")
-CONTACT_PHONE_TEL = os.getenv("CONTACT_PHONE_TEL", "+996506055056")
-CONTACT_WHATSAPP = os.getenv("CONTACT_WHATSAPP", "+996506055056")
-CONTACT_TELEGRAM = os.getenv("CONTACT_TELEGRAM", "@tazhibaevn")
-CONTACT_TELEGRAM_URL = os.getenv("CONTACT_TELEGRAM_URL", "https://t.me/tazhibaevn")
-CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "info@spec-kg.com")
+CONTACT_PHONE = os.getenv("CONTACT_PHONE", "+7 937 324 95 59")
+CONTACT_PHONE_TEL = os.getenv("CONTACT_PHONE_TEL", "+79373249559")
+CONTACT_WHATSAPP = os.getenv("CONTACT_WHATSAPP", "+79373249559")
+CONTACT_TELEGRAM = os.getenv("CONTACT_TELEGRAM", "@Fatumauto")
+CONTACT_TELEGRAM_URL = os.getenv("CONTACT_TELEGRAM_URL", "https://t.me/Fatumauto")
 CONTACT_CITY = os.getenv("CONTACT_CITY", "Бишкек, Кыргызстан")
 
 WHATSAPP_URL = f"https://wa.me/{CONTACT_WHATSAPP.lstrip('+').replace(' ', '')}"
@@ -146,7 +182,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": os.getenv("SQLITE_PATH", str(BASE_DIR / "db.sqlite3")),
         }
     }
 
@@ -177,7 +213,7 @@ STORAGES = {
 }
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", str(BASE_DIR / "media")))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -209,10 +245,15 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 
 if not DEBUG:
+    # Bare-IP HTTP deploys set SECURE_SSL_REDIRECT=False. Secure cookies follow
+    # that flag, otherwise the admin session cannot be set over HTTP.
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    # Internal health checks call HTTP directly and must not be redirected.
+    SECURE_REDIRECT_EXEMPT = [r"^health/$"]
+    _cookies_secure = env_bool("SECURE_COOKIES", SECURE_SSL_REDIRECT)
+    SESSION_COOKIE_SECURE = _cookies_secure
+    CSRF_COOKIE_SECURE = _cookies_secure
+    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000" if _cookies_secure else "0"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = _cookies_secure
     SECURE_HSTS_PRELOAD = False
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

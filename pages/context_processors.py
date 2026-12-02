@@ -14,7 +14,6 @@ def site_context(request):
         "whatsapp_url": settings.WHATSAPP_URL,
         "contact_telegram": settings.CONTACT_TELEGRAM,
         "contact_telegram_url": settings.CONTACT_TELEGRAM_URL,
-        "contact_email": settings.CONTACT_EMAIL,
         "contact_city": settings.CONTACT_CITY,
         "exchange_usd_rub": settings.EXCHANGE_USD_RUB,
         "legal_disclaimer": settings.LEGAL_DISCLAIMER,

@@ -32,7 +32,7 @@ python manage.py runserver
 
 Файл `.env` (шаблон — `.env.example`):
 
-- контакты: телефон, WhatsApp, Telegram, email, город
+- контакты: телефон, WhatsApp, Telegram, город
 - курс-заглушка `EXCHANGE_USD_RUB` для калькулятора и кнопки «расчёт в ₽»
 - `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` — заявки уходят в Telegram; пока пусто, пишутся в лог и в админку, сайт не падает
 - `DATABASE_URL` — если задан, используется PostgreSQL, иначе SQLite `db.sqlite3`
@@ -43,7 +43,7 @@ python manage.py runserver
 
 Формы: оставить заявку, запросить машину, рассчитать выгоду, заказать звонок. CSRF + honeypot. Статусы заявки: новая / в работе / закрыта.
 
-Кнопка Telegram ведёт на `https://t.me/tazhibaevn` (меняется в `.env`). WhatsApp: `https://wa.me/996506055056`.
+Кнопка Telegram ведёт на `https://t.me/Fatumauto` (меняется в `.env`). WhatsApp: `https://wa.me/79373249559`.
 
 ## Бесплатный деплой (сайт + админка + фото)
 
