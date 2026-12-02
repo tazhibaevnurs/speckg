@@ -1,12 +1,12 @@
-speckg.duckdns.org {
+fatum.159.194.230.41.sslip.io {
 	encode gzip
 	reverse_proxy web:8000
 }
 
-spec-kg.159.194.230.41.sslip.io {
-	redir https://speckg.duckdns.org{uri} permanent
+speckg.duckdns.org, spec-kg.159.194.230.41.sslip.io {
+	redir https://fatum.159.194.230.41.sslip.io{uri} permanent
 }
 
 http://159.194.230.41 {
-	redir https://speckg.duckdns.org{uri} permanent
+	redir https://fatum.159.194.230.41.sslip.io{uri} permanent
 }
