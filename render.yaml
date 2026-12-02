@@ -1,10 +1,10 @@
-# SPEC-KG — Render Blueprint
+# FATUM — Render Blueprint
 # Подключите репозиторий на https://dashboard.render.com и примените этот файл.
 # Бесплатный веб засыпает после простоя; база Neon/Supabase живёт отдельно (см. README).
 
 services:
   - type: web
-    name: spec-kg
+    name: fatum
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput

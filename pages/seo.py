@@ -15,7 +15,7 @@ def clip(text: str, limit: int) -> str:
 
 
 def vehicle_title(name: str) -> str:
-    suffix = " — купить в Бишкеке | SPEC-KG"
+    suffix = " — купить в Бишкеке | FATUM"
     full = f"{name}{suffix}"
     if len(full) <= 60:
         return full
@@ -47,7 +47,7 @@ def build_structured_data(context) -> str:
     dealer = {
         "@type": "AutoDealer",
         "@id": f"{site}/#dealer",
-        "name": "SPEC-KG",
+        "name": "FATUM",
         "url": f"{site}/",
         "image": cover_image(),
         "telephone": phone,
@@ -68,7 +68,7 @@ def build_structured_data(context) -> str:
                 "@type": "WebSite",
                 "@id": f"{site}/#website",
                 "url": f"{site}/",
-                "name": "SPEC-KG",
+                "name": "FATUM",
                 "inLanguage": "ru",
                 "publisher": {"@id": f"{site}/#dealer"},
                 "potentialAction": {

@@ -77,7 +77,7 @@ class CatalogListView(ListView):
                     if any(self.request.GET.get(key) for key in _FILTER_KEYS)
                     else "index, follow"
                 ),
-                "meta_title": "Каталог грузовиков и спецтехники — SPEC-KG, Бишкек",
+                "meta_title": "Каталог грузовиков и спецтехники — FATUM, Бишкек",
                 "meta_description": (
                     "Купить грузовик FAW, самосвал, шасси и спецтехнику в Кыргызстане. "
                     "Новые и проверенный б/у. Цены в USD, расчёт в рублях по запросу."
@@ -87,7 +87,7 @@ class CatalogListView(ListView):
         brand = self.request.GET.get("brand")
         if brand == "faw":
             ctx["page_title"] = "Каталог FAW"
-            ctx["meta_title"] = "FAW в наличии и под заказ — официальный дилер SPEC-KG"
+            ctx["meta_title"] = "FAW в наличии и под заказ — официальный дилер FATUM"
             ctx["meta_description"] = (
                 "Тягачи, самосвалы и шасси FAW Jiefang в Бишкеке. Официальный дилер, "
                 "заводская гарантия, пакет под ключ с оформлением в КР."

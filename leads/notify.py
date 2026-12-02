@@ -15,7 +15,7 @@ def format_lead_message(lead: Lead) -> str:
         extra_lines = "\n".join(f"{k}: {v}" for k, v in lead.extra.items())
         extra_lines = f"\n\n{extra_lines}"
     return (
-        f"Новая заявка SPEC-KG\n"
+        f"Новая заявка FATUM\n"
         f"Тип: {lead.get_form_type_display()}\n"
         f"Имя: {lead.name}\n"
         f"Телефон: {lead.phone}\n"

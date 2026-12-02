@@ -1,4 +1,4 @@
-/* SPEC-KG — dark premium dealer */
+/* FATUM — dark premium dealer */
 :root {
   --bg: #070708;
   --bg-2: #0e0e10;
@@ -291,7 +291,13 @@ ul, ol { margin: 0; padding: 0; }
   letter-spacing: 0.18em;
   font-weight: 500;
 }
-.logo-text span { color: var(--gold); }
+.logo-img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
 .nav-desktop { display: none; gap: 1.15rem; flex: 1; }
 .nav-desktop a {
   position: relative;

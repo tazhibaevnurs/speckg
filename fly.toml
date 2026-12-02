@@ -1,4 +1,4 @@
-# SPEC-KG on Fly.io — machine stays up (no sleep).
+# FATUM on Fly.io — machine stays up (no sleep).
 app = "speckg-faw"
 primary_region = "nrt"
 

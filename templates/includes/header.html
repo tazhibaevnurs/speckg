@@ -1,9 +1,8 @@
-{% load nav %}
+{% load nav static %}
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a class="logo" href="{% url 'pages:home' %}" aria-label="SPEC-KG — на главную">
-      <span class="logo-mark" aria-hidden="true">S</span>
-      <span class="logo-text">SPEC<span>-KG</span></span>
+    <a class="logo" href="{% url 'pages:home' %}" aria-label="FATUM — на главную">
+      <img class="logo-img" src="{% static 'img/logo/fatum.jpg' %}" alt="FATUM" width="320" height="320">
     </a>
     <nav class="nav-desktop" aria-label="Основное меню">
       <a class="{% nav_active 'catalog:list' %}" href="{% url 'catalog:list' %}">Каталог</a>

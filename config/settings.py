@@ -84,7 +84,7 @@ if not _public_host and _space_host:
     _public_host = _space_host
 if _public_host and SITE_URL.startswith("http://127"):
     SITE_URL = f"https://{_public_host}".rstrip("/")
-SITE_NAME = "SPEC-KG"
+SITE_NAME = "FATUM"
 
 # Contacts — placeholders, swap via .env without touching templates
 CONTACT_PHONE = os.getenv("CONTACT_PHONE", "+7 937 324 95 59")
@@ -111,7 +111,7 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 LEGAL_DISCLAIMER = (
-    "SPEC-KG не оказывает юридическую консультацию. Условия оформления, налоги "
+    "FATUM не оказывает юридическую консультацию. Условия оформления, налоги "
     "и правила эксплуатации зависят от статуса клиента и актуального законодательства "
     "РФ, КР и ЕАЭС и могут меняться. Итоговая схема согласуется индивидуально. "
     "Сайт носит информационный характер."

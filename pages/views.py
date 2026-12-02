@@ -28,7 +28,7 @@ class HomeView(TemplateView):
             {
                 "vehicles": vehicles,
                 "lead_form": LeadForm(),
-                "meta_title": "SPEC-KG — коммерческая техника из Кыргызстана для РФ и СНГ",
+                "meta_title": "FATUM — коммерческая техника из Кыргызстана для РФ и СНГ",
                 "meta_description": (
                     "Официальный дилер FAW в Бишкеке: грузовики и спецтехника, учёт в КР "
                     "и пакет под ключ. Цена ниже дилерской РФ, машины в наличии."
@@ -49,10 +49,10 @@ class FAWView(TemplateView):
                     is_published=True, brand__slug="faw"
                 ).select_related("brand", "category")[:8],
                 "breadcrumbs": _trail(("FAW", reverse("pages:faw"))),
-                "meta_title": "FAW Jiefang — официальный дилер SPEC-KG в Кыргызстане",
+                "meta_title": "FAW Jiefang — официальный дилер FATUM в Кыргызстане",
                 "meta_description": (
                     "История FAW, линейки J6, JH6, JK6, J7, HanV, Tiger. "
-                    "Официальные поставки через дилера SPEC-KG в Бишкеке, сервис и запчасти."
+                    "Официальные поставки через дилера FATUM в Бишкеке, сервис и запчасти."
                 ),
             }
         )
@@ -67,7 +67,7 @@ class WhyKGView(TemplateView):
         ctx.update(
             {
                 "breadcrumbs": _trail(("Почему Кыргызстан", reverse("pages:why_kg"))),
-                "meta_title": "Почему Кыргызстан — техника на кыргызских номерах | SPEC-KG",
+                "meta_title": "Почему Кыргызстан — техника на кыргызских номерах | FATUM",
                 "meta_description": (
                     "Экономия за счёт оформления в Кыргызстане, цена ниже дилерской РФ, "
                     "ЕАЭС без таможенной границы, техника в наличии. Справочное сравнение, "
@@ -86,7 +86,7 @@ class ServicesView(TemplateView):
         ctx.update(
             {
                 "breadcrumbs": _trail(("Услуги", reverse("pages:services"))),
-                "meta_title": "Пакет под ключ — подбор, учёт КР, доставка | SPEC-KG",
+                "meta_title": "Пакет под ключ — подбор, учёт КР, доставка | FATUM",
                 "meta_description": (
                     "Подбор техники, договор и оплата, регистрация в КР и кыргызские номера, "
                     "страховка, доставка в РФ или самовывоз в Бишкеке. Лизинг по запросу."
@@ -104,9 +104,9 @@ class AboutView(TemplateView):
         ctx.update(
             {
                 "breadcrumbs": _trail(("О компании", reverse("pages:about"))),
-                "meta_title": "О компании SPEC-KG — Бишкек, официальный дилер FAW",
+                "meta_title": "О компании FATUM — Бишкек, официальный дилер FAW",
                 "meta_description": (
-                    "SPEC-KG в Бишкеке помогает гражданам и бизнесу РФ и клиентам КР "
+                    "FATUM в Бишкеке помогает гражданам и бизнесу РФ и клиентам КР "
                     "купить коммерческую и спецтехнику и оформить пакет под ключ."
                 ),
             }
@@ -124,8 +124,8 @@ class DocumentsView(TemplateView):
                 "documents": Document.objects.all(),
                 "breadcrumbs": _trail(("Документы", reverse("pages:documents"))),
                 "meta_robots": "noindex, follow",
-                "meta_title": "Документы — SPEC-KG",
-                "meta_description": "Сканы документов SPEC-KG появятся на этой странице позже.",
+                "meta_title": "Документы — FATUM",
+                "meta_description": "Сканы документов FATUM появятся на этой странице позже.",
             }
         )
         return ctx
@@ -140,7 +140,7 @@ class FAQView(TemplateView):
             {
                 "faqs": FAQ.objects.filter(is_published=True),
                 "breadcrumbs": _trail(("Вопросы и ответы", reverse("pages:faq"))),
-                "meta_title": "Вопросы и ответы — техника, учёт КР, доставка | SPEC-KG",
+                "meta_title": "Вопросы и ответы — техника, учёт КР, доставка | FATUM",
                 "meta_description": (
                     "Утильсбор, кыргызские номера, доставка в РФ, сроки, б/у, юрлицо в КР, "
                     "гарантия FAW. Информационные ответы, не юридическая консультация."
@@ -158,7 +158,7 @@ class ContactsView(TemplateView):
         ctx.update(
             {
                 "breadcrumbs": _trail(("Контакты", reverse("pages:contacts"))),
-                "meta_title": "Контакты SPEC-KG в Бишкеке — Telegram и WhatsApp",
+                "meta_title": "Контакты FATUM в Бишкеке — Telegram и WhatsApp",
                 "meta_description": (
                     "Офис и склад в Бишкеке. Заявки в Telegram и WhatsApp ежедневно 24/7. "
                     "Представительства в РФ нет."
@@ -176,8 +176,8 @@ class PrivacyView(TemplateView):
         ctx.update(
             {
                 "breadcrumbs": _trail(("Политика", reverse("pages:privacy"))),
-                "meta_title": "Политика конфиденциальности — SPEC-KG",
-                "meta_description": "Как SPEC-KG обрабатывает заявки и контактные данные.",
+                "meta_title": "Политика конфиденциальности — FATUM",
+                "meta_description": "Как FATUM обрабатывает заявки и контактные данные.",
             }
         )
         return ctx
@@ -199,7 +199,7 @@ def page_not_found(request, exception):
     return render(
         request,
         "pages/404.html",
-        {"meta_title": "Страница не найдена — SPEC-KG", "meta_robots": "noindex, follow"},
+        {"meta_title": "Страница не найдена — FATUM", "meta_robots": "noindex, follow"},
         status=404,
     )
 
@@ -208,6 +208,6 @@ def server_error(request):
     return render(
         request,
         "pages/500.html",
-        {"meta_title": "Ошибка сервера — SPEC-KG", "meta_robots": "noindex, follow"},
+        {"meta_title": "Ошибка сервера — FATUM", "meta_robots": "noindex, follow"},
         status=500,
     )

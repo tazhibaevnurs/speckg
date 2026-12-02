@@ -14,8 +14,8 @@ sitemaps = {
     "vehicles": VehicleSitemap,
 }
 
-admin.site.site_header = "SPEC-KG — админка"
-admin.site.site_title = "SPEC-KG"
+admin.site.site_header = "FATUM — админка"
+admin.site.site_title = "FATUM"
 admin.site.index_title = "Управление сайтом"
 
 urlpatterns = [

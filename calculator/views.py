@@ -31,7 +31,7 @@ def calculate(request):
         "calculator/result.html",
         {
             "result": result,
-            "meta_title": "Ориентировочный расчёт — SPEC-KG",
+            "meta_title": "Ориентировочный расчёт — FATUM",
             "meta_description": "Сравнение цены для ориентира. Это не коммерческое предложение.",
             "meta_robots": "noindex, follow",
         },
