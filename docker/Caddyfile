@@ -1,12 +1,12 @@
-fatum.159.194.230.41.sslip.io {
+fatumauto.duckdns.org {
 	encode gzip
 	reverse_proxy web:8000
 }
 
-speckg.duckdns.org, spec-kg.159.194.230.41.sslip.io {
-	redir https://fatum.159.194.230.41.sslip.io{uri} permanent
+speckg.duckdns.org, spec-kg.159.194.230.41.sslip.io, fatum.159.194.230.41.sslip.io {
+	redir https://fatumauto.duckdns.org{uri} permanent
 }
 
 http://159.194.230.41 {
-	redir https://fatum.159.194.230.41.sslip.io{uri} permanent
+	redir https://fatumauto.duckdns.org{uri} permanent
 }
