@@ -23,6 +23,13 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path(
+        "yandex_9ad0297db5a8a183.html",
+        TemplateView.as_view(
+            template_name="yandex_9ad0297db5a8a183.html",
+            content_type="text/html; charset=utf-8",
+        ),
+    ),
+    path(
         "sitemap.xml",
         sitemap,
         {"sitemaps": sitemaps},
