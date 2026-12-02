@@ -32,5 +32,7 @@ def calculate(request):
         {
             "result": result,
             "meta_title": "Ориентировочный расчёт — SPEC-KG",
+            "meta_description": "Сравнение цены для ориентира. Это не коммерческое предложение.",
+            "meta_robots": "noindex, follow",
         },
     )

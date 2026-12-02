@@ -74,6 +74,23 @@ ul, ol { margin: 0; padding: 0; }
   margin-inline: auto;
 }
 
+.breadcrumbs { padding: 18px 0 0; }
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.15rem;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumbs a { color: var(--gold-2); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--ink); }
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.45rem;
+  color: var(--line);
+}
+
 .eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.22em;

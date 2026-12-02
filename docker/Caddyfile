@@ -4,8 +4,7 @@ speckg.duckdns.org {
 }
 
 spec-kg.159.194.230.41.sslip.io {
-	encode gzip
-	reverse_proxy web:8000
+	redir https://speckg.duckdns.org{uri} permanent
 }
 
 http://159.194.230.41 {

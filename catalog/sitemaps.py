@@ -5,7 +5,7 @@ from .models import Vehicle
 
 class VehicleSitemap(Sitemap):
     changefreq = "weekly"
-    priority = 0.7
+    priority = 0.8
 
     def items(self):
         return Vehicle.objects.filter(is_published=True)

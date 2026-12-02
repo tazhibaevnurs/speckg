@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /leads/
+Disallow: /calculator/
+Disallow: /health/
 
 Sitemap: {{ site_url }}/sitemap.xml

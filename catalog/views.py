@@ -1,9 +1,22 @@
 from django.db.models import Q, QuerySet
+from django.urls import reverse
 from django.views.generic import DetailView, ListView
 
 from leads.forms import LeadForm
+from pages.seo import absolute, clip, vehicle_title
 
 from .models import Brand, Category, Vehicle
+
+_FILTER_KEYS = (
+    "brand",
+    "type",
+    "condition",
+    "availability",
+    "price_min",
+    "price_max",
+    "q",
+    "page",
+)
 
 
 def _filtered_vehicles(request) -> QuerySet[Vehicle]:
@@ -55,6 +68,15 @@ class CatalogListView(ListView):
                 "categories": Category.objects.filter(vehicles__is_published=True).distinct(),
                 "filters": self.request.GET,
                 "page_title": "Каталог коммерческой техники",
+                "breadcrumbs": [
+                    {"name": "Главная", "url": reverse("pages:home")},
+                    {"name": "Каталог", "url": reverse("catalog:list")},
+                ],
+                "meta_robots": (
+                    "noindex, follow"
+                    if any(self.request.GET.get(key) for key in _FILTER_KEYS)
+                    else "index, follow"
+                ),
                 "meta_title": "Каталог грузовиков и спецтехники — SPEC-KG, Бишкек",
                 "meta_description": (
                     "Купить грузовик FAW, самосвал, шасси и спецтехнику в Кыргызстане. "
@@ -101,11 +123,19 @@ class VehicleDetailView(DetailView):
                         "comment": f"Запрос по технике: {vehicle.name}",
                     }
                 ),
-                "meta_title": f"{vehicle.name} — купить в Бишкеке | SPEC-KG",
-                "meta_description": (
+                "breadcrumbs": [
+                    {"name": "Главная", "url": reverse("pages:home")},
+                    {"name": "Каталог", "url": reverse("catalog:list")},
+                    {"name": vehicle.name, "url": vehicle.get_absolute_url()},
+                ],
+                "meta_title": vehicle_title(vehicle.name),
+                "meta_description": clip(
                     f"{vehicle.name}: {vehicle.short_specs or vehicle.category.name}. "
-                    f"Цена примерно ${vehicle.price_usd:,} USD. Напишите, чтобы получить точную цену."
-                ).replace(",", " "),
+                    f"Примерно {f'{vehicle.price_usd:,}'.replace(',', ' ')} USD, "
+                    f"{vehicle.availability_label.lower()} в Бишкеке.",
+                    155,
+                ),
+                "og_image": absolute(vehicle.main_image.url) if vehicle.main_image else "",
             }
         )
         return ctx

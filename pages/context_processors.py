@@ -7,6 +7,7 @@ def site_context(request):
     return {
         "site_name": settings.SITE_NAME,
         "site_url": settings.SITE_URL,
+        "canonical_url": f"{settings.SITE_URL.rstrip('/')}{request.path}",
         "util_fee_json": json.dumps(settings.UTIL_FEE_RUB),
         "contact_phone": settings.CONTACT_PHONE,
         "contact_phone_tel": settings.CONTACT_PHONE_TEL,

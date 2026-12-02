@@ -3,9 +3,6 @@ from django.urls import reverse
 
 
 class StaticSitemap(Sitemap):
-    changefreq = "weekly"
-    priority = 0.8
-
     def items(self):
         return [
             "pages:home",
@@ -14,7 +11,6 @@ class StaticSitemap(Sitemap):
             "pages:why_kg",
             "pages:services",
             "pages:about",
-            "pages:documents",
             "pages:faq",
             "pages:contacts",
             "pages:privacy",
@@ -22,3 +18,23 @@ class StaticSitemap(Sitemap):
 
     def location(self, item):
         return reverse(item)
+
+    def changefreq(self, item):
+        if item == "pages:privacy":
+            return "yearly"
+        if item in {"pages:about", "pages:contacts"}:
+            return "monthly"
+        return "weekly"
+
+    def priority(self, item):
+        return {
+            "pages:home": 1.0,
+            "catalog:list": 0.9,
+            "pages:faw": 0.8,
+            "pages:why_kg": 0.8,
+            "pages:services": 0.8,
+            "pages:faq": 0.7,
+            "pages:about": 0.6,
+            "pages:contacts": 0.6,
+            "pages:privacy": 0.2,
+        }.get(item, 0.5)

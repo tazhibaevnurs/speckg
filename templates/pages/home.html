@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% load money static %}
 
+{% block extra_head %}
+  <link rel="preload" as="image" href="{% static 'img/hero-faw.jpg' %}" fetchpriority="high">
+{% endblock %}
+
 {% block content %}
 <section class="hero">
   <div class="hero-media" aria-hidden="true">
